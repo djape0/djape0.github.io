@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Predrag Pelić — Personal Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#EFF6FF',
+        'light-surface': '#FFFFFF',
+        'light-surface-subtle': '#DBEAFE',
+        'light-text-primary': '#090D16',
+        'light-text-secondary': '#1E3A8A',
+        'light-accent-primary': '#1D4ED8',
+        'light-on-accent-primary': '#FFFFFF',
+        'light-accent-secondary': '#EA580C',
+        'light-on-accent-secondary': '#212121',
+        'light-border': '#93C5FD',
+        'dark-background': '#08142E',
+        'dark-surface': '#10234E',
+        'dark-surface-subtle': '#1A356B',
+        'dark-text-primary': '#FFFFFF',
+        'dark-text-secondary': '#BAE6FD',
+        'dark-accent-primary': '#38BDF8',
+        'dark-on-accent-primary': '#08142E',
+        'dark-accent-secondary': '#FB923C',
+        'dark-on-accent-secondary': '#08142E',
+        'dark-border': '#2563EB',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'card-hover': '150ms',
+        'theme-toggle': '150ms',
+      },
+      transitionDelay: {
+        'card-hover': '0ms',
+        'theme-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'card-hover': 'ease-out',
+        'theme-toggle': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text-primary dark:text-dark-text-primary font-body antialiased selection:bg-light-accent-primary/15 dark:selection:bg-dark-accent-primary/20">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Sticky Navigation -->
+    <header class="sticky top-0 z-30 h-[72px] bg-light-background/90 dark:bg-dark-background/90 backdrop-blur-md border-b border-light-border dark:border-dark-border">
+      <div class="max-w-[1080px] mx-auto h-full px-md md:px-2xl flex items-center justify-between gap-sm">
+        <a href="index.html" class="inline-flex items-center gap-xs font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent-primary dark:focus-visible:ring-dark-accent-primary rounded-sm">
+          <span class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary" aria-hidden="true">//</span>
+          <span data-design-text-token="headline-sm">Predrag Pelić</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-sm sm:gap-md md:gap-lg min-w-0">
+          <a href="index.html" aria-current="page" class="font-label text-label-md text-light-accent-primary dark:text-dark-accent-primary whitespace-nowrap">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+          <a href="projects.html" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary hover:text-light-text-primary dark:hover:text-dark-text-primary transition-colors duration-theme-toggle ease-theme-toggle whitespace-nowrap">
+            <span data-design-text-token="label-md">Projects</span>
+          </a>
+          <a href="about.html" class="font-label text-label-md text-light-text-secondary dark:text-dark-text-secondary hover:text-light-text-primary dark:hover:text-dark-text-primary transition-colors duration-theme-toggle ease-theme-toggle whitespace-nowrap">
+            <span data-design-text-token="label-md">About</span>
+          </a>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center p-sm rounded-md bg-light-surface dark:bg-dark-surface text-light-text-primary dark:text-dark-text-primary border border-light-border dark:border-dark-border transition-colors duration-theme-toggle ease-theme-toggle hover:border-light-accent-primary dark:hover:border-dark-accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent-primary dark:focus-visible:ring-dark-accent-primary">
+            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- 01 // Hero Section -->
+      <section class="border-b border-light-border dark:border-dark-border bg-light-surface-subtle/60 dark:bg-dark-surface-subtle/50">
+        <div class="max-w-[1080px] mx-auto px-lg md:px-2xl py-2xl md:py-section">
+          <div class="flex flex-col items-start gap-lg max-w-3xl">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-light-surface-subtle dark:bg-dark-surface-subtle border-2 border-light-accent-secondary dark:border-dark-accent-secondary font-mono text-mono-sm text-light-text-primary dark:text-dark-text-primary tabular-nums">
+              <span class="inline-block w-2 h-2 rounded-full bg-light-accent-secondary dark:bg-dark-accent-secondary" aria-hidden="true"></span>
+              <span data-design-text-token="mono-sm">Available for Študentsko Delo · [Month / Year]</span>
+            </span>
+
+            <div class="flex flex-col gap-md">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-text-primary dark:text-dark-text-primary text-balance">
+                Predrag Pelić
+              </h1>
+              <p class="font-headline text-headline-sm md:text-headline-md text-light-text-secondary dark:text-dark-text-secondary text-balance">
+                2nd-Year Mathematics Student at UP FAMNIT &amp; Computer Engineering Technician
+              </p>
+            </div>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-light-text-secondary dark:text-dark-text-secondary max-w-prose text-pretty">
+              I combine my <span class="text-light-text-primary dark:text-dark-text-primary font-medium">Elektrotehničar računarstva</span> background, hands-on <span class="text-light-text-primary dark:text-dark-text-primary font-medium">Erasmus+ hardware repair</span> experience in Portugal, and high school <span class="text-light-text-primary dark:text-dark-text-primary font-medium">Arduino</span> tinkering with structured mathematical problem-solving.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-md pt-sm">
+              <a href="index/cv.pdf" download data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-accent-secondary dark:bg-dark-accent-secondary text-light-on-accent-secondary dark:text-dark-on-accent-secondary border-2 border-light-accent-secondary dark:border-dark-accent-secondary font-label text-label-lg font-semibold shadow-[0_8px_28px_rgba(234,88,12,0.45)] dark:shadow-[0_8px_28px_rgba(251,146,60,0.4)] transition-all duration-theme-toggle ease-theme-toggle hover:opacity-95 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent-secondary dark:focus-visible:ring-dark-accent-secondary focus-visible:ring-offset-2">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span data-design-text-token="label-lg">Download CV</span>
+              </a>
+
+              <a href="projects.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-light-surface/70 dark:bg-dark-surface/70 text-light-text-secondary dark:text-dark-text-secondary border-2 border-light-border dark:border-dark-border font-label text-label-lg transition-colors duration-theme-toggle ease-theme-toggle hover:border-light-accent-primary dark:hover:border-dark-accent-primary hover:text-light-accent-primary dark:hover:text-dark-accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-accent-primary dark:focus-visible:ring-dark-accent-primary">
+                <span data-design-text-token="label-lg">View Projects</span>
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 // Highlights Strip -->
+      <section class="border-b border-light-border dark:border-dark-border">
+        <div class="max-w-[1080px] mx-auto px-lg md:px-2xl py-2xl">
+          <div class="flex flex-col gap-lg">
+            <div class="flex items-baseline justify-between gap-md">
+              <h2 class="font-headline text-headline-md text-light-text-primary dark:text-dark-text-primary">Core Strengths</h2>
+              <span class="font-mono text-mono-sm text-light-text-secondary dark:text-dark-text-secondary tabular-nums">02 // PROFILE</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+              <!-- Strength 1 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface dark:bg-dark-surface border-2 border-light-border dark:border-dark-border border-t-4 border-t-light-accent-secondary dark:border-t-dark-accent-secondary rounded-lg p-lg flex flex-col gap-sm">
+                <header class="flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary tabular-nums">01 // HARDWARE</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">Hands-On Hardware &amp; Electronics</h3>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary text-pretty">
+                  Computer Engineering Technician diploma, 2-week Erasmus+ hardware repair mobility in Portugal, and high school Arduino projects.
+                </p>
+              </article>
+
+              <!-- Strength 2 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface dark:bg-dark-surface border-2 border-light-border dark:border-dark-border border-t-4 border-t-light-accent-primary dark:border-t-dark-accent-primary rounded-lg p-lg flex flex-col gap-sm">
+                <header class="flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary tabular-nums">02 // LOGIC</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">Programming &amp; Analytical Tools</h3>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary text-pretty">
+                  Experience with C++, Python, Java, HTML, CSS, MATLAB, and LaTeX alongside 2nd-year Mathematics @ UP FAMNIT.
+                </p>
+              </article>
+
+              <!-- Strength 3 -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-light-surface dark:bg-dark-surface border-2 border-light-border dark:border-dark-border border-t-4 border-t-light-accent-secondary dark:border-t-dark-accent-secondary rounded-lg p-lg flex flex-col gap-sm">
+                <header class="flex flex-col gap-xs">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary tabular-nums">03 // TEAMWORK</span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">Team &amp; Strategy</h3>
+                </header>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary text-pretty">
+                  Collaborative mindset honed on the football pitch, in video games, and on international technical teams.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 // Featured Work Preview -->
+      <section>
+        <div class="max-w-[1080px] mx-auto px-lg md:px-2xl py-2xl">
+          <div class="flex flex-col gap-lg">
+            <div class="flex items-baseline justify-between gap-md">
+              <h2 class="font-headline text-headline-md text-light-text-primary dark:text-dark-text-primary">Featured Work</h2>
+              <a href="projects.html" class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary hover:underline tabular-nums">
+                All Projects →
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
+              <!-- Featured Project 1 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border-2 border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col justify-between gap-md transition-all duration-card-hover ease-card-hover hover:border-light-accent-primary dark:hover:border-dark-accent-primary hover:-translate-y-0.5">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start justify-between gap-md">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">Erasmus+ Hardware Repair &amp; Refurbishment — Portugal</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary tabular-nums">PRJ-01</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary text-pretty">
+                    2-week technical mobility in Portugal focused on diagnosing, repairing, and refurbishing laptops, desktop PCs, and hardware components.
+                  </p>
+                  <div class="flex flex-wrap gap-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">Computer Hardware</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">Diagnostics</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">PC &amp; Laptop Repair</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">Erasmus+</span>
+                  </div>
+                  <div class="bg-light-surface-subtle dark:bg-dark-surface-subtle border-l-[3px] border-light-accent-secondary dark:border-dark-accent-secondary rounded-r-sm p-md flex flex-col gap-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-text-primary dark:text-dark-text-primary">What my teammate says:</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary italic text-pretty">&#34;[Teammate quote placeholder]&#34;</p>
+                  </div>
+                </div>
+                <footer class="pt-sm border-t border-light-border dark:border-dark-border flex items-center justify-between">
+                  <a href="projects.html" class="inline-flex items-center gap-xs font-label text-label-md text-light-accent-primary dark:text-dark-accent-primary hover:underline">
+                    <span data-design-text-token="label-md">View in Projects</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </footer>
+              </article>
+
+              <!-- Featured Project 2 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface dark:bg-dark-surface border-2 border-light-border dark:border-dark-border rounded-lg p-lg flex flex-col justify-between gap-md transition-all duration-card-hover ease-card-hover hover:border-light-accent-primary dark:hover:border-dark-accent-primary hover:-translate-y-0.5">
+                <div class="flex flex-col gap-md">
+                  <header class="flex items-start justify-between gap-md">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-text-primary dark:text-dark-text-primary">High School Arduino Microcontroller Projects</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary tabular-nums">PRJ-02</span>
+                  </header>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary text-pretty">
+                    Small hands-on electronics and embedded C++ builds exploring sensors, circuits, and hardware-software interaction.
+                  </p>
+                  <div class="flex flex-wrap gap-sm">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">Arduino</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">C++</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">Electronics</span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-sm py-xs rounded-sm bg-light-surface-subtle dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-accent-primary dark:text-dark-accent-primary">Hardware</span>
+                  </div>
+                  <div class="bg-light-surface-subtle dark:bg-dark-surface-subtle border-l-[3px] border-light-accent-secondary dark:border-dark-accent-secondary rounded-r-sm p-md flex flex-col gap-xs">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-text-primary dark:text-dark-text-primary">What my teammate says:</span>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-text-secondary dark:text-dark-text-secondary italic text-pretty">&#34;[Teammate quote placeholder]&#34;</p>
+                  </div>
+                </div>
+                <footer class="pt-sm border-t border-light-border dark:border-dark-border flex items-center justify-between">
+                  <a href="projects.html" class="inline-flex items-center gap-xs font-label text-label-md text-light-accent-primary dark:text-dark-accent-primary hover:underline">
+                    <span data-design-text-token="label-md">View in Projects</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-border dark:border-dark-border">
+      <div class="max-w-[1080px] mx-auto px-lg md:px-2xl py-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-md">
+        <p class="font-mono text-mono-sm text-light-text-secondary dark:text-dark-text-secondary tabular-nums">
+          © 2026 Predrag Pelić · UP FAMNIT Mathematics
+        </p>
+        <div class="flex items-center gap-lg">
+          <a href="index/cv.pdf" download class="font-mono text-mono-sm text-light-accent-primary dark:text-dark-accent-primary hover:underline">Download CV</a>
+          <a href="about.html" class="font-mono text-mono-sm text-light-text-secondary dark:text-dark-text-secondary hover:text-light-text-primary dark:hover:text-dark-text-primary">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (e) {}
+      });
+    })();
+  </script>
+
+
+</body></html>
